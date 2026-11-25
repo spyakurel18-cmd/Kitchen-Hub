@@ -1,0 +1,16 @@
+{
+  "name": "Field Kitchen Hub",
+  "short_name": "Field Kitchen",
+  "description": "Prep list, ordering, recipes, allergens, fridge temps, waste and shift notes for The Field kitchen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f6b45",
+  "theme_color": "#1f6b45",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

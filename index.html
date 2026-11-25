@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Kitchen</title>
+<meta name="theme-color" content="#1f6b45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Field Kitchen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  html,body{margin:0;height:100%;background:#1f6b45;overflow:hidden}
+  body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #hub{border:0;width:100%;height:100%;display:block;background:#f3f5f2}
+  #splash,#offline{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:#1f6b45;color:#fff;font:600 18px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+  #splash img{width:96px;height:96px;border-radius:22px}
+  #offline{display:none}
+  #offline button{font:inherit;background:#fff;color:#1f6b45;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+  .dim{font-weight:400;font-size:15px;color:#cfe8d9;max-width:320px}
+</style>
+</head>
+<body>
+<iframe id="hub" title="Field Kitchen Hub" allow="clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbz-3ZsR0lqt8aMLlfelvyRTKLi9Gesjg5ZmYu4a-RWkfH0DOVbP_bueQ7jBtPqHMlxy/exec"></iframe>
+<div id="splash"><img src="icon-192.png" alt=""><div>Field Kitchen</div><div class="dim">Loading…</div></div>
+<div id="offline"><div>No internet connection</div><div class="dim">The kitchen hub needs Wi-Fi or mobile data. Check the connection, then try again.</div><button type="button" onclick="location.reload()">Try again</button></div>
+<script>
+  var hub=document.getElementById("hub"),splash=document.getElementById("splash"),off=document.getElementById("offline");
+  hub.addEventListener("load",function(){setTimeout(function(){splash.style.display="none";},400);});
+  setTimeout(function(){splash.style.display="none";},12000);
+  function net(){off.style.display=navigator.onLine?"none":"flex";}
+  window.addEventListener("online",function(){net();hub.src=hub.src;});
+  window.addEventListener("offline",net);net();
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
