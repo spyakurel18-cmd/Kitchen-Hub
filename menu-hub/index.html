@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Kitchen Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, quick, for a head chef and manager between jobs.
+   IDEA: the club's kitchen office door: two clearly labelled doors to walk through.
+   PICTURE: the two big buttons themselves, side by side, each with its own icon.
+   COLOUR and TYPE: club green and allergy red on warm paper; Fraunces titles, Inter body.
+   LAYOUT: one centred column, buttons in two columns that stack on a phone. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#f4f3ee,#0f1411);--card:light-dark(#fff,#18201b);--ink:light-dark(#15211b,#e8ede9);--muted:light-dark(#56615a,#a2ada6);--line:light-dark(#e0ddd2,#2a332d);
+  --green:light-dark(#1f5a3d,#3f9a6c);--greens:light-dark(#e3eee6,#183025);--red:light-dark(#a8281e,#f08a7e);--reds:light-dark(#f8e1dd,#3a1b18);--onbtn:light-dark(#fff,#0f1411)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(28px,6vw,64px) 18px 48px;display:flex;flex-direction:column;gap:32px}
+header{display:flex;flex-direction:column;gap:6px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.club{font-size:14px;font-weight:600;color:var(--green)}
+h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,48px);line-height:1.05}
+header p{margin:0;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+a.tile{display:flex;flex-direction:column;gap:18px;padding:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;min-height:280px;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.tile:hover{border-color:var(--c);box-shadow:0 12px 30px rgba(0,0,0,.10);transform:translateY(-2px)}
+a.tile:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.ico{width:64px;height:64px;border-radius:18px;background:var(--cs);display:flex;align-items:center;justify-content:center}
+.ico svg{width:34px;height:34px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t{font-family:"Fraunces",Georgia,serif;font-size:30px;font-weight:600;line-height:1.1}
+.d{color:var(--muted);flex-grow:1}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--c);color:var(--onbtn);font-weight:600}
+.allergen{--c:var(--red);--cs:var(--reds)}.costing{--c:var(--green);--cs:var(--greens)}.menu{--c:light-dark(#8a5410,#e3b066);--cs:light-dark(#f6ead6,#33261a)}
+footer{font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:600px){a.tile{min-height:0;padding:24px}.t{font-size:26px}}
+@media(prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="club">The Field at Easts Rugby · Summer Menu 2026</div>
+    <h1>Kitchen Hub</h1>
+    <p>Head chef and manager tools. Each button opens the live app or menu.</p>
+  </header>
+
+  <nav class="grid" aria-label="Kitchen apps">
+    <a class="tile allergen" href="https://claude.ai/artifact/NUD6L8GQiKadAzjHWxzZfb">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="t">Allergen Guide</span>
+      <span class="d">Tap the guest's allergies and see what's safe, what needs a change, and what's off limits. Print the A4 chart.</span>
+      <span class="go">Open allergens →</span>
+    </a>
+    <a class="tile costing" href="https://claude.ai/artifact/RQbikGg2FdDVx5iVKKed2W">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2M12 11h2"/><path d="M8 15h2M12 15h2"/><path d="M8 18h2M12 18h4"/></svg></span>
+      <span class="t">Food Costing</span>
+      <span class="d">Cost of every dish, food cost %, and menu prices against the 30% target.</span>
+      <span class="go">Open costing →</span>
+    </a>
+    <a class="tile menu" href="https://claude.ai/artifact/6Pj8B8PG1hZnBBf8xqVNyt#page-full">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
+      <span class="t">Full Menu</span>
+      <span class="d">Summer Menu 2026, A3 front and back, with prices from the costing app. Download or print it.</span>
+      <span class="go">Open full menu →</span>
+    </a>
+    <a class="tile menu" href="https://claude.ai/artifact/6Pj8B8PG1hZnBBf8xqVNyt#page-minimized">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+      <span class="t">Minimized Menu</span>
+      <span class="d">The smaller Tuesday and Wednesday menu, A3, same dishes and prices as the full menu.</span>
+      <span class="go">Open Tue &amp; Wed menu →</span>
+    </a>
+  </nav>
+
+  <footer>The Field Bar Bistro · Rose Bay</footer>
+</div>
+</body>
+</html>
